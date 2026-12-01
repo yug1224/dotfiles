@@ -31,5 +31,5 @@ Skill・プラグイン・MCP を足すとき、作業ディレクトリに出�
 - カーネルと上の例外以外の常時ロードを増やす（詳細ルールの `alwaysApply: true`、`CLAUDE.md` への `@import`、`packages/cursor/rules` への kernel 以外の `.mdc`、`~/.claude/rules/` へのファイル追加）
 - 外部の Skill・プラグインを固定せずに入れる（Skill は `skills:update` の `--pin`、marketplace は `settings.json` の `source.ref` に commit SHA を書く。上げるときは差分を読んでから SHA を書き換える）
 - コードを探す MCP を codegraph 以外に足す（同じ役割のツールが並ぶと context を食い、どちらを使うかも迷う）
-- Cursor 用の `hooks.json` を足す（Cursor は Third-Party Imports で Claude Code のフックを実行するので、ガードが 2 回動く。[packages/cursor/README.md](../../../cursor/README.md)「シェルガード」）
+- Grok Build 用の `hooks.json` を足す（Grok Build は Third-Party Imports で Claude Code のフックを実行するので、ガードが 2 回動く。[packages/cursor/README.md](../../../../cursor/README.md)「シェルガード」）
 - Git 管理ファイルに会社名・非公開 URL を書く

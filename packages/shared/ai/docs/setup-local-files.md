@@ -7,7 +7,7 @@
 | `packages/claude/settings.local.json` | 端末ごとの env・model・plugins。`~/.claude/` への symlink は手動（[packages/claude/README.md](../../../claude/README.md)） |
 | `mise.local.toml`                     | 端末固有の Skill のリポジトリ（下記「端末固有の Skill」）                                                                  |
 
-Cursor の `permissions.json` にはローカル上書きの仕組みがない。端末差分が要るときは Cursor の UI 側で設定する。
+Grok Build の `permissions.json` にはローカル上書きの仕組みがない。端末差分が要るときは Grok Build の UI 側で設定する。
 
 ## 端末固有の Skill
 

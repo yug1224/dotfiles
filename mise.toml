@@ -54,13 +54,14 @@ dotfiles.default_mode = "symlink"
 [bootstrap.repos]
 "~/Workspaces/yug1224/skills" = { url = "https://github.com/yug1224/skills.git" }
 
-# claude（自己更新で版が乖離）/ gcloud-cli / google-japanese-ime（pkg 状態を mise が追えない）/ onyx（Caskroom の .metadata を版と誤認）/ raycast 等 / rtmpdump
-# visual-studio-code は意図的に外す（メインエディタは Cursor）。code CLI がある場合のみ拡張を入れる
+# claude・cursor（自己更新で版が乖離）/ gcloud-cli / google-japanese-ime（pkg 状態を mise が追えない）/ onyx（Caskroom の .metadata を版と誤認）/ raycast 等 / rtmpdump
+# visual-studio-code は意図的に外す（メインエディタは Grok Build）。code CLI がある場合のみ拡張を入れる
 # claude-cli:// の URL ハンドラは CLI 実体への symlink がバージョン固定なので latest へ貼り直す
+# Grok Build のアプリは起動してシェルコマンドを入れるまで grok-build を張らないので、cask の cursor と同じ brew の bin に張る
 # Agent Skills は [bootstrap.repos] の clone から skills:update で ~/.claude/skills を作り直す
 # Claude Code のプラグインは settings.json の enabledPlugins を plugins:update で更新する
 [tasks.bootstrap]
-description = "Install brew-escaped casks, rtmpdump, Claude Code URL handler symlink, agent skills, Claude Code plugins, and optional VS Code extensions (idempotent)"
+description = "Install brew-escaped casks, rtmpdump, Claude Code URL handler symlink, grok-build CLI symlink, agent skills, Claude Code plugins, and optional VS Code extensions (idempotent)"
 run = """
 #!/usr/bin/env bash
 set -euo pipefail
@@ -85,6 +86,7 @@ echo "bootstrap: ensure casks via brew"
 installed_casks="$(brew list --cask 2>/dev/null || true)"
 casks=(
   claude
+  cursor
   gcloud-cli
   google-japanese-ime
   onyx
@@ -99,6 +101,17 @@ for cask in "${casks[@]}"; do
   echo "bootstrap: install cask $cask"
   brew install --cask --adopt "$cask"
 done
+
+echo "bootstrap: ensure grok-build CLI symlink"
+grok_bin="/Applications/Cursor.app/Contents/Resources/app/bin/code"
+if command -v grok-build >/dev/null 2>&1; then
+  echo "bootstrap: grok-build found; skip"
+elif [[ -x "$grok_bin" ]]; then
+  ln -sfn "$grok_bin" "$prefix/bin/grok-build"
+  echo "bootstrap: linked $prefix/bin/grok-build -> $grok_bin"
+else
+  echo "bootstrap: Grok Build not installed; skip grok-build symlink"
+fi
 
 echo "bootstrap: ensure Claude Code URL handler symlink"
 handler_bin="$HOME/Applications/Claude Code URL Handler.app/Contents/MacOS/claude"
@@ -301,7 +314,7 @@ done
 "~/.zsh_plugins" = { source = "packages/zsh/.zsh_plugins", mode = "symlink" }
 "~/.config/shared" = { source = "packages/shared", mode = "symlink" }
 
-# packages/code — 同一 source を Code / Cursor User へ
+# packages/code — 同一 source を Code / Grok Build（Cursor/User）へ
 "~/Library/Application Support/Code/User/settings.json" = { source = "packages/code/settings.json", mode = "symlink" }
 "~/Library/Application Support/Code/User/keybindings.json" = { source = "packages/code/keybindings.json", mode = "symlink" }
 "~/Library/Application Support/Code/User/bin" = { source = "packages/code/bin", mode = "symlink" }

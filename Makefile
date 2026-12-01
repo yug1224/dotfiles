@@ -46,7 +46,7 @@ check-lint:
 check-typecheck:
 	pnpm run type:check
 
-# CLAUDE.md から Cursor の kernel.mdc を作り直す
+# CLAUDE.md から Grok Build の kernel.mdc を作り直す
 .PHONY: kernel
 kernel:
 	./scripts/check-kernel-sync.sh --write

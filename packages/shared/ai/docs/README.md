@@ -1,4 +1,4 @@
-# `docs/`（Cursor / Claude Code 共通ドキュメント）
+# `docs/`（Grok Build / Claude Code 共通ドキュメント）
 
 環境セットアップと運用フローを置く。判断基準（規約）と手順固定のワークフロー（Skill）は yug1224/skills にあり、docs はそのどちらにも入らないものを扱う。エージェントに守らせたい基準は docs ではなく `shared-rules/references/<domain>/` に書く。
 

@@ -1,6 +1,6 @@
 # `packages/claude/`（~/.claude）
 
-Claude Code のホスト固有設定。`make mise` で `~/.claude/` 配下に symlink を張る。Skill と規約の本文は Cursor と共有で、`make mise` が yug1224/skills の clone などから `~/.claude/skills/` を作り直す（[shared README](../shared/ai/README.md)）。
+Claude Code のホスト固有設定。`make mise` で `~/.claude/` 配下に symlink を張る。Skill と規約の本文は Grok Build と共有で、`make mise` が yug1224/skills の clone などから `~/.claude/skills/` を作り直す（[shared README](../shared/ai/README.md)）。
 
 ```
 packages/claude/

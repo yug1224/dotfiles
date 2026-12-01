@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code PreToolUse adapter for the shared guard-shell.
-# Cursor も Third-Party Imports で ~/.claude/settings.json のフックを読む。そのとき tool_name は Shell になる。
+# Grok Build も Third-Party Imports で ~/.claude/settings.json のフックを読む。そのとき tool_name は Shell になる。
 # Deny only. On allow, stay silent (exit 0, no output) so settings.json permissions
 # and auto mode still decide; an explicit "allow" would skip the permission prompt.
 set -u

@@ -1,11 +1,11 @@
-# VS Code / Cursor ユーザー設定（`settings.json`）
+# VS Code / Grok Build ユーザー設定（`settings.json`）
 
-このパッケージは **Visual Studio Code** と **Cursor** の両方のユーザー設定ディレクトリへ同じ `settings.json` を `make mise`（ルート `mise.toml` の `[dotfiles]`）で配布する。
+このパッケージは **Visual Studio Code** と **Grok Build** の両方のユーザー設定ディレクトリへ同じ `settings.json` を `make mise`（ルート `mise.toml` の `[dotfiles]`）で配布する。
 
 ## デプロイ先
 
 - `~/Library/Application Support/Code/User`（VS Code）
-- `~/Library/Application Support/Cursor/User`（Cursor）
+- `~/Library/Application Support/Cursor/User`（Grok Build）
 
 ```bash
 make mise
@@ -49,7 +49,7 @@ Oxc LSP をフォーマッタにする場合（他リポジトリの `.vscode/se
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ステータスバーに `oxc` が出ない / Output に `No valid oxfmt binary` | `oxc.path.oxfmt` が `$HOME/...` になっていないか確認（`$` 不可）。`mise install` で `npm:oxfmt`、または絶対パス / 相対 `node_modules/oxfmt/dist/cli.js` |
 | `command 'oxc.restartServerFormatter' not found`                    | 上と同じ。バイナリ未検出だと Formatter が起動せずコマンドも登録されない                                                                                 |
-| Node を **mise** 等だけで入れている                                 | ユーザー設定の **`oxc.useExecPath`: `true`**（Cursor / VS Code 同梱 Node で `cli.js` を実行）                                                           |
+| Node を **mise** 等だけで入れている                                 | ユーザー設定の **`oxc.useExecPath`: `true`**（Grok Build / VS Code 同梱 Node で `cli.js` を実行）                                                       |
 | 他リポジトリで dotfiles の `oxfmt.config.ts` を使いたい             | そのリポジトリの `.vscode/settings.json` に `"oxc.fmt.configPath": "oxfmt.config.ts"` とルートの設定ファイル。無いパスを指すと LSP が落ちる             |
 | 設定変更後も直らない                                                | `Oxc: Restart oxfmt Server` → **Developer: Reload Window**                                                                                              |
 
@@ -77,6 +77,6 @@ Oxc LSP をフォーマッタにする場合（他リポジトリの `.vscode/se
 
 ## AI ルール・エージェントとの関係
 
-`settings.json` はエディタのフォーマッタ・拡張機能・UI などの設定であり、**Cursor の `rules` / `commands` / `agents` や `packages/shared/ai` の共有ルールとは別レイヤー**である。AI 用の dotfiles は [`packages/cursor`](../cursor/README.md)、[`packages/claude`](../claude/README.md)、[`packages/shared/ai`](../shared/ai/README.md) を参照する。
+`settings.json` はエディタのフォーマッタ・拡張機能・UI などの設定であり、**Grok Build の `rules` / `commands` / `agents` や `packages/shared/ai` の共有ルールとは別レイヤー**である。AI 用の dotfiles は [`packages/cursor`](../cursor/README.md)、[`packages/claude`](../claude/README.md)、[`packages/shared/ai`](../shared/ai/README.md) を参照する。
 
-**Claude Code** は VS Code / Cursor の `settings.json` を読み込まない（CLI / 別プロセス）。エディタ設定の共有は本 `packages/code` パッケージ。**権限**は [`packages/cursor/permissions.json`](../cursor/permissions.json)（Auto-review 向けの `autoRun` 指示、`git push` と破壊的 gh/`rm -rf` は `guard-shell`）と [`packages/claude/settings.json`](../claude/settings.json)（`Bash(*)` / `mcp__*`、`git push` は `deny` + `guard-shell`、破壊的 gh/`rm -rf` も同様）。**エージェント規約の本文**は [`packages/shared/ai`](../shared/ai/README.md)（および `make mise` 先の `~/.config/shared/ai`）で共有する、という切り分けになる。
+**Claude Code** は VS Code / Grok Build の `settings.json` を読み込まない（CLI / 別プロセス）。エディタ設定の共有は本 `packages/code` パッケージ。**権限**は [`packages/cursor/permissions.json`](../cursor/permissions.json)（Auto-review 向けの `autoRun` 指示、`git push` と破壊的 gh/`rm -rf` は `guard-shell`）と [`packages/claude/settings.json`](../claude/settings.json)（`Bash(*)` / `mcp__*`、`git push` は `deny` + `guard-shell`、破壊的 gh/`rm -rf` も同様）。**エージェント規約の本文**は [`packages/shared/ai`](../shared/ai/README.md)（および `make mise` 先の `~/.config/shared/ai`）で共有する、という切り分けになる。

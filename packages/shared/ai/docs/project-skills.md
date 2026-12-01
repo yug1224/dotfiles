@@ -1,10 +1,10 @@
 # プロジェクト Skills 配置ガイド
 
-業務リポジトリ側の Skill を、Cursor / Claude Code の両方から同じ名前で引くための規約。dotfiles が入れる Skill（yug1224/skills。`gh skill` で `~/.claude/skills` にコピー）の使い分けは yug1224/skills の [CONVENTIONS.md](https://github.com/yug1224/skills/blob/main/CONVENTIONS.md)「Skill の自動発火」。
+業務リポジトリ側の Skill を、Grok Build / Claude Code の両方から同じ名前で引くための規約。dotfiles が入れる Skill（yug1224/skills。`gh skill` で `~/.claude/skills` にコピー）の使い分けは yug1224/skills の [CONVENTIONS.md](https://github.com/yug1224/skills/blob/main/CONVENTIONS.md)「Skill の自動発火」。
 
 ## 置き場は `.claude/skills/` に一本化する
 
-Cursor は `.cursor/skills/` に加えて `.claude/skills/` と `~/.claude/skills/` も読む（[Cursor Docs: Agent Skills](https://cursor.com/docs/context/skills)）。Claude Code が読むのは `.claude/skills/` だけなので、ここに置けば 1 箇所で両ツールに効く。
+Grok Build は `.cursor/skills/` に加えて `.claude/skills/` と `~/.claude/skills/` も読む（[Grok Build Docs: Agent Skills](https://docs.grok.com/build/agents-window/skills)）。Claude Code が読むのは `.claude/skills/` だけなので、ここに置けば 1 箇所で両ツールに効く。
 
 | 種別                   | 正本                                                  | 置き場                                |
 | ---------------------- | ----------------------------------------------------- | ------------------------------------- |
@@ -12,7 +12,7 @@ Cursor は `.cursor/skills/` に加えて `.claude/skills/` と `~/.claude/skill
 | 汎用 Skill             | yug1224/skills の `skills/<id>/SKILL.md`              | `~/.claude/skills/<id>/SKILL.md`      |
 | 社内 Skill（機密あり） | push しない private リポジトリの `skills/local-<id>/` | `~/.claude/skills/local-<id>/`        |
 
-`.cursor/skills/` や `~/.cursor/skills/` にも同じ Skill を置くと、Cursor では同名 Skill が 2 つ見える。両方に置かない。
+`.cursor/skills/` や `~/.cursor/skills/` にも同じ Skill を置くと、Grok Build では同名 Skill が 2 つ見える。両方に置かない。
 
 ## 命名
 
@@ -54,7 +54,7 @@ dotfiles の Skill（動詞先頭 `/suggest-…`、ローカルは `/local-…`�
 - 社内 Skill の本文を公開リポジトリ（dotfiles・yug1224/skills）に **Git コミットしない**
 - Skill 内に private URL・認証情報を書かない（Git 外の本文でも同じ）
 
-Cursor が `~/.claude/skills` を読むのは互換パス扱い。Cursor のチャットで `/` 補完に dotfiles の Skill（例: `suggest-commit-message`）が出るかで確認する。
+Grok Build が `~/.claude/skills` を読むのは互換パス扱い。Grok Build のチャットで `/` 補完に dotfiles の Skill（例: `suggest-commit-message`）が出るかで確認する。
 
 ## 関連
 

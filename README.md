@@ -18,7 +18,7 @@ make check          # oxfmt check + lint + typecheck + AI 設定検証（context
 - lefthook pre-commit は oxfmt + secretlint のみ。AI sync は **`make check` / CI** で担保する。
 - bootstrap には **mise ≥ 2026.7.7** が必要（ルート `mise.toml` の `min_version`。不足時は `make mise` の gate が `brew upgrade mise`）。
 - `install.sh` は `/usr/bin/curl` で Homebrew を入れます。Intel Mac では `/opt/homebrew` ではなく `/usr/local` 側になる場合があります。
-- AI 設定（Cursor / Claude Code）の共有素材は [`packages/shared/ai/README.md`](packages/shared/ai/README.md)、セットアップ・運用フローの索引は [`packages/shared/ai/docs/README.md`](packages/shared/ai/docs/README.md)。
+- AI 設定（Grok Build / Claude Code）の共有素材は [`packages/shared/ai/README.md`](packages/shared/ai/README.md)、セットアップ・運用フローの索引は [`packages/shared/ai/docs/README.md`](packages/shared/ai/docs/README.md)。
 - ホスト固有の設定（カーネル・権限・フック）は [`packages/cursor/README.md`](packages/cursor/README.md) と [`packages/claude/README.md`](packages/claude/README.md) を参照。
 - Raycast 拡張は [`packages/raycast/README.md`](packages/raycast/README.md) を参照。
 - oxfmt の構成は [`packages/oxfmt/README.md`](packages/oxfmt/README.md) を参照。
@@ -30,11 +30,11 @@ make check          # oxfmt check + lint + typecheck + AI 設定検証（context
 
 ### 設定レイヤ
 
-| 層                   | 正本                                                     | 対象                                                                                                                                                                                                                                                                       |
-| -------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| mise `[dotfiles]`    | ルート [`mise.toml`](mise.toml)                          | zsh / shared / git（config・ignore）/ pnpm / tig / code（双ターゲット）/ cursor / claude（GEMINI.md 双ターゲット）/ ssh（config のみ）/ mise（`config.toml`）                                                                                                              |
-| mise `[tools]`       | [`packages/mise/config.toml`](packages/mise/config.toml) | runtimes（node / pnpm / …）+ CLI（`gh` `jq` `bat` `delta` `difftastic` `fd` `lefthook` `peco` `ripgrep`（バイナリ `rg`）`tlrc` 等）                                                                                                                                        |
-| mise `[bootstrap.*]` | ルート [`mise.toml`](mise.toml)                          | formulae + 一部 cask（`brew:` / `brew-cask:`）と、yug1224/skills の clone（`[bootstrap.repos]`）。pkg/特殊配布・自己更新 cask（`claude` 等）・VS Code 拡張・rtmpdump・Claude Code URL ハンドラの symlink・Agent Skills の作り直し（`skills:update`）は `[tasks.bootstrap]` |
+| 層                   | 正本                                                     | 対象                                                                                                                                                                                                                                                                                                 |
+| -------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| mise `[dotfiles]`    | ルート [`mise.toml`](mise.toml)                          | zsh / shared / git（config・ignore）/ pnpm / tig / code（双ターゲット）/ cursor / claude（GEMINI.md 双ターゲット）/ ssh（config のみ）/ mise（`config.toml`）                                                                                                                                        |
+| mise `[tools]`       | [`packages/mise/config.toml`](packages/mise/config.toml) | runtimes（node / pnpm / …）+ CLI（`gh` `jq` `bat` `delta` `difftastic` `fd` `lefthook` `peco` `ripgrep`（バイナリ `rg`）`tlrc` 等）                                                                                                                                                                  |
+| mise `[bootstrap.*]` | ルート [`mise.toml`](mise.toml)                          | formulae + 一部 cask（`brew:` / `brew-cask:`）と、yug1224/skills の clone（`[bootstrap.repos]`）。pkg/特殊配布・自己更新 cask（`claude`・`cursor` 等）・VS Code 拡張・rtmpdump・Claude Code URL ハンドラと `grok-build` の symlink・Agent Skills の作り直し（`skills:update`）は `[tasks.bootstrap]` |
 
 **所有権ルール**
 

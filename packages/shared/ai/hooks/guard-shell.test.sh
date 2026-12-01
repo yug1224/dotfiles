@@ -173,7 +173,7 @@ perm="$(printf '%s' "$BIG_JSON" | "$GUARD" | "$JQ" -r '.permission // empty')"
 [[ "$perm" == allow ]] || { echo "FAIL: 大きい入力(約${#BIG_CMD}バイト)で allow が返ること" >&2; exit 1; }
 echo "ok: allow <- 大きい入力（約${#BIG_CMD}バイト、300行）"
 
-# adapters: ~/.config/shared を一時 HOME に張って Claude / Cursor の入口を通す
+# adapters: ~/.config/shared を一時 HOME に張って Claude / Grok Build の入口を通す
 ROOT="$(cd "${SCRIPT_DIR}/../../../.." && pwd)"
 TMP_HOME="$(mktemp -d)"
 trap 'rm -r "$TMP_HOME"' EXIT
@@ -198,8 +198,8 @@ claude_case() {
 claude_case deny '{"tool_name":"Bash","tool_input":{"command":"git push"}}' 'git push'
 claude_case deny '{"tool_name":"Bash","tool_input":{"command":"git -C repo push"}}' 'git -C repo push'
 claude_case silent '{"tool_name":"Bash","tool_input":{"command":"git status"}}' 'git status（allow は無出力で通常の権限判定へ）'
-claude_case deny '{"tool_name":"Shell","tool_input":{"command":"git push"},"cwd":"/tmp"}' 'Cursor 経由（tool_name=Shell）の git push'
-claude_case silent '{"tool_name":"Shell","tool_input":{"command":"git status"}}' 'Cursor 経由（tool_name=Shell）の git status'
+claude_case deny '{"tool_name":"Shell","tool_input":{"command":"git push"},"cwd":"/tmp"}' 'Grok Build 経由（tool_name=Shell）の git push'
+claude_case silent '{"tool_name":"Shell","tool_input":{"command":"git status"}}' 'Grok Build 経由（tool_name=Shell）の git status'
 claude_case silent '{"tool_name":"Read","tool_input":{"file_path":"/tmp/x"}}' 'Bash / Shell 以外は素通し'
 out="$(printf '{"tool_name":"Bash","tool_input":{"command":"ls"}}' | HOME="$TMP_HOME" JQ=/usr/bin/false "$CLAUDE_ADAPTER")"
 [[ "$(printf '%s' "$out" | "$JQ" -r '.hookSpecificOutput.permissionDecision')" == deny ]] \
