@@ -18,7 +18,7 @@ make check          # oxfmt check + lint + typecheck + AI 設定検証（context
 - lefthook pre-commit は oxfmt + secretlint のみ。AI sync は **`make check` / CI** で担保する。
 - bootstrap には **mise ≥ 2026.7.7** が必要（ルート `mise.toml` の `min_version`。不足時は `make mise` の gate が `brew upgrade mise`）。
 - `install.sh` は `/usr/bin/curl` で Homebrew を入れます。Intel Mac では `/opt/homebrew` ではなく `/usr/local` 側になる場合があります。
-- AI 設定（Cursor / Claude Code）の共有素材は [`packages/shared/ai/README.md`](packages/shared/ai/README.md)、セットアップ・運用フローの索引は [`packages/shared/ai/docs/README.md`](packages/shared/ai/docs/README.md)。
+- AI 設定（Grok Build / Claude Code）の共有素材は [`packages/shared/ai/README.md`](packages/shared/ai/README.md)、セットアップ・運用フローの索引は [`packages/shared/ai/docs/README.md`](packages/shared/ai/docs/README.md)。
 - ホスト固有の設定（カーネル・権限・フック）は [`packages/cursor/README.md`](packages/cursor/README.md) と [`packages/claude/README.md`](packages/claude/README.md) を参照。
 - Raycast 拡張は [`packages/raycast/README.md`](packages/raycast/README.md) を参照。
 - oxfmt の構成は [`packages/oxfmt/README.md`](packages/oxfmt/README.md) を参照。

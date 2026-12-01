@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cursor の kernel.mdc は Claude の CLAUDE.md から作る。正本は CLAUDE.md。
+# Grok Build の kernel.mdc は Claude の CLAUDE.md から作る。正本は CLAUDE.md。
 # kernel.mdc = 下の frontmatter + CLAUDE.md の `# CLAUDE.md` 見出しより後ろ。
 # Usage: ./scripts/check-kernel-sync.sh          # ずれていれば FAIL
 #        ./scripts/check-kernel-sync.sh --write  # kernel.mdc を作り直す（make kernel）

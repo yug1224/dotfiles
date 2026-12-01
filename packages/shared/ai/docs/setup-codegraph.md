@@ -1,6 +1,6 @@
 # CodeGraph
 
-ローカル知識グラフによるセマンティックコードインテリジェンス。Cursor / Claude Code から MCP `codegraph_explore` で利用する。
+ローカル知識グラフによるセマンティックコードインテリジェンス。Grok Build / Claude Code から MCP `codegraph_explore` で利用する。
 
 - 公式: [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph)
 - CLI: mise で `npm:@colbymchenry/codegraph`（[packages/mise/config.toml](../../../mise/config.toml)）
@@ -24,7 +24,7 @@ dotfiles 側で持っている CodeGraph 関連の設定:
 
 | ツール      | ファイル                           | 内容                                                                         |
 | ----------- | ---------------------------------- | ---------------------------------------------------------------------------- |
-| Cursor      | `packages/cursor/permissions.json` | `autoRun` で読み取り専用 MCP を許可寄りに指示（Run Mode は Auto-review）     |
+| Grok Build  | `packages/cursor/permissions.json` | `autoRun` で読み取り専用 MCP を許可寄りに指示（Run Mode は Auto-review）     |
 | Claude Code | `packages/claude/settings.json`    | allow `mcp__codegraph__*`、`UserPromptSubmit` フック `codegraph prompt-hook` |
 
 使い方の要約は MCP の server instructions と `codegraph prompt-hook` が注入するので、カーネル（`CLAUDE.md` / `kernel.mdc`）には書かない。`codegraph install` が `CLAUDE.md` に `CODEGRAPH_START` 〜 `CODEGRAPH_END` ブロックを足した場合は削除する。
@@ -38,7 +38,7 @@ codegraph install --print-config cursor   # → ~/.cursor/mcp.json にマージ
 codegraph install --print-config claude   # → ~/.claude.json にマージ
 ```
 
-### Cursor（`${workspaceFolder}` 必須）
+### Grok Build（`${workspaceFolder}` 必須）
 
 ```json
 {
@@ -66,7 +66,7 @@ codegraph install --print-config claude   # → ~/.claude.json にマージ
 }
 ```
 
-マージ後 **Cursor / Claude Code を再起動**して MCP を読み込む。
+マージ後 **Grok Build / Claude Code を再起動**して MCP を読み込む。
 
 ## 3. プロジェクト初期化
 
@@ -95,7 +95,7 @@ peer ディレクトリを 1 インデックスにまとめる機能は未対応
 
 ### MCP が接続しない
 
-1. `which codegraph` — GUI アプリ（Cursor / Claude）起動時の PATH に mise shim が通っているか確認
+1. `which codegraph` — GUI アプリ（Grok Build / Claude）起動時の PATH に mise shim が通っているか確認
 2. 接続失敗時は `mcp.json` の `command` を `which codegraph` の絶対パスに変更
 3. macOS では `launchctl setenv PATH` で GUI アプリに PATH を渡す方法もある（`openspec` と同種の問題）
 
