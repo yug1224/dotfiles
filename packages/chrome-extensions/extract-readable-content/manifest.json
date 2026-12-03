@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Extract Readable Content",
+  "description": "",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {},
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Shift+Ctrl+C",
+        "mac": "Shift+MacCtrl+C"
+      }
+    }
+  }
+}

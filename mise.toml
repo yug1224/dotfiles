@@ -61,7 +61,7 @@ dotfiles.default_mode = "symlink"
 # Agent Skills は [bootstrap.repos] の clone から skills:update で ~/.claude/skills を作り直す
 # Claude Code のプラグインは settings.json の enabledPlugins を plugins:update で更新する
 [tasks.bootstrap]
-description = "Install brew-escaped casks, rtmpdump, Claude Code URL handler symlink, grok-build CLI symlink, agent skills, Claude Code plugins, and optional VS Code extensions (idempotent)"
+description = "Install brew-escaped casks, rtmpdump, Claude Code URL handler symlink, grok-build CLI symlink, agent skills, Raycast / Chrome extensions, Claude Code plugins, and optional VS Code extensions (idempotent)"
 run = """
 #!/usr/bin/env bash
 set -euo pipefail
@@ -135,6 +135,13 @@ elif ! mise run skills:update; then
   echo "bootstrap: agent skills install failed; continue (fix and rerun: make mise)" >&2
 fi
 
+echo "bootstrap: ensure Raycast / Chrome extensions"
+if ! command -v pnpm >/dev/null 2>&1; then
+  echo "bootstrap: pnpm not found; skip extensions (rerun: make mise)" >&2
+elif ! mise run extensions:update; then
+  echo "bootstrap: extensions update failed; continue (fix and rerun: make mise)" >&2
+fi
+
 echo "bootstrap: ensure Claude Code plugins"
 if ! command -v claude >/dev/null 2>&1; then
   echo "bootstrap: claude not found; skip plugins (rerun: make mise)" >&2
@@ -188,6 +195,11 @@ for id in "${exts[@]}"; do
   echo "bootstrap: install extension $id"
   code --install-extension "$id"
 done
+
+echo "bootstrap: ensure launchd cleanup-storage"
+if ! launchctl print "gui/$(id -u)/com.yug1224.cleanup-storage" >/dev/null 2>&1; then
+  launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.yug1224.cleanup-storage.plist"
+fi
 
 echo "bootstrap: done"
 """
@@ -282,6 +294,21 @@ replace "$staging" "$HOME/.gemini/config/skills"
 replace "$claude_staging" "$HOME/.claude/skills"
 """
 
+# Raycast は ~/.config/raycast/extensions/<名前> に入れると開発用の拡張として読み込まれる
+# Chrome は今の Chrome がコマンドラインやファイルからの追加を受け付けないので、ビルドだけする。~/.dotfiles/packages/chrome-extensions/<名前> を初回だけ手で読み込む
+[tasks."extensions:update"]
+description = "Build Raycast extensions into ~/.config/raycast/extensions and Chrome extensions in place"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+pnpm install --frozen-lockfile
+for dir in packages/raycast/*/; do
+  name="$(basename "$dir")"
+  pnpm --dir "$dir" exec ray build -e dist -o "$HOME/.config/raycast/extensions/$name"
+done
+pnpm --filter "./packages/chrome-extensions/*" run build
+"""
+
 # 対象は packages/claude/settings.json の extraKnownMarketplaces と enabledPlugins。反映には Claude Code の再起動が要る
 # marketplace は source.ref の commit に固定する。add にも #ref を付けないと、既定ブランチの最新で登録される
 [tasks."plugins:update"]
@@ -339,6 +366,9 @@ done
 
 # packages/gnupg — .gnupg 全体は紐付けない（鍵・trustdb は非管理）
 "~/.gnupg/gpg-agent.conf" = { source = "packages/gnupg/gpg-agent.conf", mode = "symlink" }
+
+# packages/cleanup — キャッシュと古い agent worktree の定期削除（登録は [tasks.bootstrap]）
+"~/Library/LaunchAgents/com.yug1224.cleanup-storage.plist" = { source = "packages/cleanup/com.yug1224.cleanup-storage.plist", mode = "symlink" }
 
 # packages/mise — [tools] 正本（config.local.toml / .gitignore は非管理）
 "~/.config/mise/config.toml" = { source = "packages/mise/config.toml", mode = "symlink" }

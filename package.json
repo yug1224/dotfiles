@@ -6,8 +6,8 @@
   "repository": "https://github.com/yug1224/dotfiles.git",
   "type": "module",
   "scripts": {
-    "lint:check": "oxlint packages/raycast",
-    "lint:fix": "oxlint --fix packages/raycast",
+    "lint:check": "oxlint packages/raycast packages/chrome-extensions",
+    "lint:fix": "oxlint --fix packages/raycast packages/chrome-extensions",
     "fmt:check": "oxfmt --check --no-error-on-unmatched-pattern -c oxfmt.config.ts",
     "fmt:fix": "oxfmt --no-error-on-unmatched-pattern -c oxfmt.config.ts",
     "type:check": "pnpm --filter \"./packages/raycast/*\" run type:check",
