@@ -14,7 +14,8 @@ const CONTENT_FILES = [
 const BADGE_ALARM_PREFIX = 'reaction-booster/clear-badge:';
 
 function clearBadge(tabId) {
-  chrome.action.setBadgeText({ tabId, text: '' });
+  // alarm は最短 30 秒後に発火するので、その間に閉じたタブは reject される。閉じたタブのバッジは消えているので無視する
+  chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {});
 }
 
 function scheduleBadgeClear(tabId, delayMs) {

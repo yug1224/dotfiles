@@ -1,0 +1,54 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "lgtm-generator",
+  "description": "Generate a brainrot-style LGTM GIF with Gemini and copy it to the clipboard",
+  "license": "MIT",
+  "author": "yug1224",
+  "type": "module",
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint:check": "pnpm -w exec oxlint packages/raycast/lgtm-generator/src",
+    "lint:fix": "pnpm -w exec oxlint --fix packages/raycast/lgtm-generator/src",
+    "fmt:check": "pnpm -w exec oxfmt --check --no-error-on-unmatched-pattern -c oxfmt.config.ts packages/raycast/lgtm-generator",
+    "fmt:fix": "pnpm -w exec oxfmt --no-error-on-unmatched-pattern -c oxfmt.config.ts packages/raycast/lgtm-generator",
+    "type:check": "tsc --noEmit",
+    "test": "node --test 'src/lib/*.test.ts'",
+    "check": "pnpm run lint:check && pnpm run type:check && pnpm run fmt:check && pnpm run test"
+  },
+  "dependencies": {
+    "@raycast/api": "^1.104.23"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "@types/react": "^19.0.10",
+    "typescript": "^7.0.2"
+  },
+  "icon": "command-icon.png",
+  "commands": [
+    {
+      "name": "random-lgtm",
+      "title": "Random LGTM (AI)",
+      "description": "Copy an LGTM GIF from the stock, or generate one for a theme",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "theme",
+          "type": "text",
+          "placeholder": "テーマ（空でランダム即コピー）",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "geminiApiKey",
+      "title": "Gemini API Key",
+      "description": "API key used for text and video generation",
+      "type": "password",
+      "required": true
+    }
+  ],
+  "title": "LGTM Generator"
+}
