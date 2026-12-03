@@ -44,10 +44,10 @@ importers:
     dependencies:
       '@raycast/api':
         specifier: ^1.104.23
-        version: 1.104.23(@types/node@22.20.1)(@types/react@19.2.17)
+        version: 1.104.23(@types/node@22.20.1)(@types/react@19.3.3)
       '@raycast/utils':
         specifier: ^1.19.1
-        version: 1.19.1(@raycast/api@1.104.23(@types/node@22.20.1)(@types/react@19.2.17))
+        version: 1.19.1(@raycast/api@1.104.23(@types/node@22.20.1)(@types/react@19.3.3))
       execa:
         specifier: ^6.1.0
         version: 6.1.0
@@ -56,8 +56,8 @@ importers:
         specifier: ^22.19.17
         version: 22.20.1
       '@types/react':
-        specifier: ^19.0.10
-        version: 19.2.17
+        specifier: ^19.3.3
+        version: 19.3.3
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -66,14 +66,14 @@ importers:
     dependencies:
       '@raycast/api':
         specifier: ^1.104.23
-        version: 1.104.23(@types/node@22.20.1)(@types/react@19.2.17)
+        version: 1.104.23(@types/node@22.20.1)(@types/react@19.3.3)
     devDependencies:
       '@types/node':
         specifier: ^22.19.17
         version: 22.20.1
       '@types/react':
-        specifier: ^19.0.10
-        version: 19.2.17
+        specifier: ^19.3.3
+        version: 19.3.3
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -1045,8 +1045,8 @@ packages:
   '@types/range-parser@1.2.7':
     resolution: {integrity: sha512-hKormJbkJqzQGhziax5PItDUTMAM9uE2XXQmM37dyd4hVM+5aVl7oVxMVUiVQn2oCQFN/LKCZdvSM0pFRqbSmQ==}
 
-  '@types/react@19.2.17':
-    resolution: {integrity: sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw==}
+  '@types/react@19.3.3':
+    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
   '@types/retry@0.12.2':
     resolution: {integrity: sha512-XISRgDJ2Tc5q4TRqvgJtzsRkFYNJzZrhTdtMoGVBttwzzQJkPnS3WWTFc7kuDRoPtPakl+T+OfdEUjYJj7Jbow==}
@@ -1389,8 +1389,8 @@ packages:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
 
-  csstype@3.2.3:
-    resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+  csstype@3.2.4:
+    resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
   debounce@1.2.1:
     resolution: {integrity: sha512-XRRe6Glud4rd/ZGQfiV1ruXSfbvfJedlV9Y6zOlP+2K04vBYiJEte6stfFkCP03aMnY5tsipamumUjL14fofug==}
@@ -3058,7 +3058,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@raycast/api@1.104.23(@types/node@22.20.1)(@types/react@19.2.17)':
+  '@raycast/api@1.104.23(@types/node@22.20.1)(@types/react@19.3.3)':
     dependencies:
       '@oclif/core': 4.12.0
       '@oclif/plugin-autocomplete': 3.2.53
@@ -3068,13 +3068,13 @@ snapshots:
       react: 19.0.0
     optionalDependencies:
       '@types/node': 22.20.1
-      '@types/react': 19.2.17
+      '@types/react': 19.3.3
     transitivePeerDependencies:
       - supports-color
 
-  '@raycast/utils@1.19.1(@raycast/api@1.104.23(@types/node@22.20.1)(@types/react@19.2.17))':
+  '@raycast/utils@1.19.1(@raycast/api@1.104.23(@types/node@22.20.1)(@types/react@19.3.3))':
     dependencies:
-      '@raycast/api': 1.104.23(@types/node@22.20.1)(@types/react@19.2.17)
+      '@raycast/api': 1.104.23(@types/node@22.20.1)(@types/react@19.3.3)
       cross-fetch: 3.2.0
       dequal: 2.0.3
       object-hash: 3.0.0
@@ -3329,9 +3329,9 @@ snapshots:
 
   '@types/range-parser@1.2.7': {}
 
-  '@types/react@19.2.17':
+  '@types/react@19.3.3':
     dependencies:
-      csstype: 3.2.3
+      csstype: 3.2.4
 
   '@types/retry@0.12.2': {}
 
@@ -3621,7 +3621,7 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  csstype@3.2.3: {}
+  csstype@3.2.4: {}
 
   debounce@1.2.1: {}
 
