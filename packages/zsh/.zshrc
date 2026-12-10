@@ -11,6 +11,8 @@ fi
 if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 fi
+# prezto の directory モジュールが noclobber にするため、cmux の統合スクリプトが >> で履歴ファイルを作れない
+setopt APPEND_CREATE
 
 # Customize to your needs...
 

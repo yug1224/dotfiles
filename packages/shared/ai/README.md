@@ -13,14 +13,14 @@ packages/shared/ai/
 
 ## 各ツールからの見え方
 
-| 素材                   | Grok Build                                                       | Claude Code                                                 | Antigravity                                                                          |
-| ---------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 常時ロード（カーネル） | `~/.cursor/rules/kernel.mdc`（`alwaysApply: true`）              | `~/.claude/CLAUDE.md`                                       | `~/.gemini/GEMINI.md`（`packages/claude/CLAUDE.md` への symlink）                    |
-| Skill                  | `~/.claude/skills/`（`gh skill` のコピー）を読む                 | 同左                                                        | `~/.gemini/config/skills/`（`gh skill` のコピー。端末固有の Skill は入れない）を読む |
-| 規約                   | `~/.claude/skills/shared-rules/references/...` を絶対パスで Read | 同左                                                        | 同左                                                                                 |
-| docs                   | `~/.config/shared/ai/docs/...` を絶対パスで Read                 | 同左                                                        | 同左                                                                                 |
-| シェルガード           | Third-Party Imports で Claude Code のフックを実行                | `settings.json` の `PreToolUse`（matcher `Bash`）           | —                                                                                    |
-| 権限                   | `permissions.json`                                               | `settings.json`（端末ごとの上書きは `settings.local.json`） | UI 側の設定                                                                          |
+| 素材                   | Grok Build                                                       | Claude Code                                                 | Antigravity                                                       |
+| ---------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| 常時ロード（カーネル） | `~/.cursor/rules/kernel.mdc`（`alwaysApply: true`）              | `~/.claude/CLAUDE.md`                                       | `~/.gemini/GEMINI.md`（`packages/claude/CLAUDE.md` への symlink） |
+| Skill                  | `~/.claude/skills/`（`gh skill` のコピー）を読む                 | 同左                                                        | `~/.gemini/config/skills/`（`gh skill` のコピー）を読む           |
+| 規約                   | `~/.claude/skills/shared-rules/references/...` を絶対パスで Read | 同左                                                        | 同左                                                              |
+| docs                   | `~/.config/shared/ai/docs/...` を絶対パスで Read                 | 同左                                                        | 同左                                                              |
+| シェルガード           | Third-Party Imports で Claude Code のフックを実行                | `settings.json` の `PreToolUse`（matcher `Bash`）           | —                                                                 |
+| 権限                   | `permissions.json`                                               | `settings.json`（端末ごとの上書きは `settings.local.json`） | UI 側の設定                                                       |
 
 - ツール別のラッパーは持たない。Skill を 1 本足せば全ツールに同じ名前（`/<name>`）で出る
 - Grok Build の表はデスクトップ版（Agents Window）の挙動。Terminal UI（`grok` CLI）は `~/.grok/`・`config.toml` 体系を使い、`.cursor/rules/*.mdc` は読まない

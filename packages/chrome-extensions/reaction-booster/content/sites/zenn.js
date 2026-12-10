@@ -9,8 +9,11 @@ ReactionBooster.adapters.push({
     const bookmarkButton = document.querySelector('button[aria-label="ブックマーク"][data-pressed="false"]');
     // クラス名がハッシュ化されているので文言で探す（著者と Publication の両方）
     const followButtons = Array.from(document.querySelectorAll('button')).filter((v) => v.textContent.trim() === 'フォロー');
-    for (const el of [likeButton, bookmarkButton, ...followButtons]) {
-      await clickElement(el);
+    await clickElement(likeButton);
+    await clickElement(bookmarkButton);
+    for (const el of followButtons) {
+      // 同じ著者のボタンが記事内に複数あり 1 つ押すと全部「フォロー中」になるので、押し直して解除しないよう直前に確かめる
+      if (el.textContent.trim() === 'フォロー') await clickElement(el);
     }
   },
 });
