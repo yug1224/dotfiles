@@ -54,7 +54,7 @@ dotfiles.default_mode = "symlink"
 [bootstrap.repos]
 "~/Workspaces/yug1224/skills" = { url = "https://github.com/yug1224/skills.git" }
 
-# claude・cursor（自己更新で版が乖離）/ gcloud-cli / google-japanese-ime（pkg 状態を mise が追えない）/ onyx（Caskroom の .metadata を版と誤認）/ raycast 等 / rtmpdump
+# claude・cmux・cursor（自己更新で版が乖離）/ gcloud-cli / google-japanese-ime（pkg 状態を mise が追えない）/ onyx（Caskroom の .metadata を版と誤認）/ raycast 等 / rtmpdump
 # visual-studio-code は意図的に外す（メインエディタは Grok Build）。code CLI がある場合のみ拡張を入れる
 # claude-cli:// の URL ハンドラは CLI 実体への symlink がバージョン固定なので latest へ貼り直す
 # Grok Build のアプリは起動してシェルコマンドを入れるまで grok-build を張らないので、cask の cursor と同じ brew の bin に張る
@@ -86,6 +86,7 @@ echo "bootstrap: ensure casks via brew"
 installed_casks="$(brew list --cask 2>/dev/null || true)"
 casks=(
   claude
+  cmux
   cursor
   gcloud-cli
   google-japanese-ime
@@ -209,10 +210,10 @@ echo "bootstrap: done"
 # yug1224/skills は手元の clone の作業ツリーをそのまま入れる（pull はしない）
 # 外部の Skill は中身を読んだ commit に固定する。上げるときは差分を読んでから --pin の SHA を書き換える
 # 端末固有の Skill のリポジトリは、Git 外の mise.local.toml の [env] に SKILLS_LOCAL_SOURCES（: 区切りのパス）として書く
-# 端末固有の Skill は社内の情報を含みうるので ~/.claude/skills だけに入れ、~/.gemini/config/skills には入れない
+# 端末固有の Skill も ~/.gemini/config/skills に入れる。社内の情報を含みうる本文が Antigravity（Gemini）にも渡る
 # 入れ替える前に、Skill とカーネルが Read する ~/.claude/skills/ のパスが揃っているかを確かめ、欠けていれば入れ替えない
 [tasks."skills:update"]
-description = "Rebuild ~/.claude/skills and ~/.gemini/config/skills from the local clone of yug1224/skills, pinned external skills, and $SKILLS_LOCAL_SOURCES (Claude only)"
+description = "Rebuild ~/.claude/skills and ~/.gemini/config/skills from the local clone of yug1224/skills, pinned external skills, and $SKILLS_LOCAL_SOURCES"
 run = """
 #!/usr/bin/env bash
 set -euo pipefail
@@ -257,10 +258,8 @@ check_refs() {
   return "$missing"
 }
 
-# staging は Gemini 用、claude_staging は端末固有の Skill を足した Claude 用
 staging="$(mktemp -d "$HOME/.claude/skills.staging.XXXXXX")"
-claude_staging="$(mktemp -d "$HOME/.claude/skills.staging.XXXXXX")"
-trap 'rm -rf "$staging" "$claude_staging"' EXIT
+trap 'rm -rf "$staging"' EXIT
 gh skill install ~/Workspaces/yug1224/skills --from-local --all --dir "$staging" --force
 # 固定した外部の Skill は大きなリポジトリから取ると 1 分を超えるので、repo・skill・pin ごとにキャッシュして写す
 install_pinned() {
@@ -275,23 +274,17 @@ install_pinned nanaism/yomiyasu yomiyasu fbd4e420fb71a6ba90f475898cf611ccb6a08cb
 install_pinned GoogleChrome/modern-web-guidance modern-web-guidance 2b4aa13a72dd47cd135b06ce5abfccd92e19b24f # v1.0.2
 install_pinned tt-a1i/archify archify 894225cca657d181e03f332e716b63782ba6b4da # v3.3.1
 install_pinned mattpocock/skills grilling d1478fcb140db0b93c0c8df17bcfd311844749d0 # v1.3.2
-cp -R "$staging/." "$claude_staging"
 # mise は [env] の ~ を展開しないので、ここで先頭の ~ を $HOME にする（~user は扱わない）。macOS の bash 3.2 でも動くよう配列は使わない
 while IFS= read -r -d : src; do
   if [[ -n "$src" ]]; then
-    gh skill install "${src/#\\~/$HOME}" --from-local --all --dir "$claude_staging" --force
+    gh skill install "${src/#\\~/$HOME}" --from-local --all --dir "$staging" --force
   fi
 done <<< "${SKILLS_LOCAL_SOURCES:-}:"
 
-# どちらかで参照が欠けていれば、どちらも入れ替えない。欠けた参照は両方まとめて出す
-refs_missing=0
-check_refs "$staging" || refs_missing=1
-check_refs "$claude_staging" || refs_missing=1
-if [[ "$refs_missing" -ne 0 ]]; then
-  exit 1
-fi
+# 参照が欠けていれば、どちらも入れ替えない
+check_refs "$staging"
 replace "$staging" "$HOME/.gemini/config/skills"
-replace "$claude_staging" "$HOME/.claude/skills"
+replace "$staging" "$HOME/.claude/skills"
 """
 
 # Raycast は ~/.config/raycast/extensions/<名前> に入れると開発用の拡張として読み込まれる
@@ -372,3 +365,9 @@ done
 
 # packages/mise — [tools] 正本（config.local.toml / .gitignore は非管理）
 "~/.config/mise/config.toml" = { source = "packages/mise/config.toml", mode = "symlink" }
+
+# packages/cmux — 変更するキーだけ持つ（それ以外は cmux の設定画面の値を使う）
+"~/.config/cmux/cmux.json" = { source = "packages/cmux/cmux.json", mode = "symlink" }
+
+# packages/ghostty — cmux が端末の挙動として読む
+"~/.config/ghostty/config" = { source = "packages/ghostty/config", mode = "symlink" }
