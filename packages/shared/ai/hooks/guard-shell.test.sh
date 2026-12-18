@@ -18,7 +18,8 @@ fi
 export JQ
 
 run_case() {
-  local expected="$1" json="$2" label="${3:-$json}"
+  local expected="$1" json="$2"
+  local label="${3:-$json}"
   local perm
   perm="$(printf '%s' "$json" | "$GUARD" | "$JQ" -r '.permission // empty')"
   if [[ "$perm" != "$expected" ]]; then
@@ -30,7 +31,7 @@ run_case() {
 
 # fail-closed
 out="$(printf '{}' | JQ=/nonexistent "$GUARD")"
-echo "$out" | grep -q '"permission":"deny"' || { echo "FAIL: jq 未インストール時 deny" >&2; exit 1; }
+grep -q '"permission":"deny"' <<<"$out" || { echo "FAIL: jq 未インストール時 deny" >&2; exit 1; }
 echo "ok: deny <- jq 未インストール (fail-closed)"
 
 # deny: git push / 破壊的 rm・gh

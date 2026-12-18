@@ -37,10 +37,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint:check
       - run: pnpm run type:check
+      - run: make check-secret test-packages
 
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # jq は ubuntu-latest に入っている
-      - run: make check-sync test-scripts
+      # jq・shellcheck・python3 は ubuntu-latest に入っている
+      - run: make check-shell check-sync test-scripts

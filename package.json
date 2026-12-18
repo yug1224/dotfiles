@@ -14,11 +14,10 @@
     "check": "pnpm run fmt:check && pnpm run lint:check && pnpm run type:check"
   },
   "devDependencies": {
-    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
-    "oxfmt": "^0.76.0",
-    "oxlint": "^1.93.0",
-    "oxlint-tsgolint": "^7.0.2006",
-    "secretlint": "^13.1.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "secretlint": "^14.1.0",
     "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@10.34.3",

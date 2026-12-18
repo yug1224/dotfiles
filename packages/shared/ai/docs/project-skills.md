@@ -12,7 +12,9 @@ Grok Build は `.cursor/skills/` に加えて `.claude/skills/` と `~/.claude/s
 | 汎用 Skill             | yug1224/skills の `skills/<id>/SKILL.md`              | `~/.claude/skills/<id>/SKILL.md`      |
 | 社内 Skill（機密あり） | push しない private リポジトリの `skills/local-<id>/` | `~/.claude/skills/local-<id>/`        |
 
-`.cursor/skills/` や `~/.cursor/skills/` にも同じ Skill を置くと、Grok Build では同名 Skill が 2 つ見える。両方に置かない。
+プロジェクト Skill は `.cursor/skills/` に置かない。同じ Skill を両方に置くと、Grok Build では同名 Skill が 2 つ見える。
+
+例外として、汎用 Skill と社内 Skill は `skills:update` が `~/.cursor/skills/` にも同じものを入れる。Grok Build が Cloud Agents に同期するのは `~/.cursor/skills/` だけなので（設定の Sync Skills for Cloud Agents）、クラウドでも同じ規約で動かすため。手元の Grok Build では 2 つずつ見えるが、中身は同じなのでどちらを選んでもよい。社内 Skill も会社契約の Grok Build に同期される。
 
 ## 命名
 

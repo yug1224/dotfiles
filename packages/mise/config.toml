@@ -11,7 +11,7 @@ gh = "latest"
 jq = "latest"
 lefthook = "latest"
 node = "24"
-"npm:@fission-ai/openspec" = "latest"
+"npm:@fission-ai/openspec" = "2.3.0" # OpenSpec の plugin と版を揃える。上げるときは plugin 側の版を見てから
 "npm:rimraf" = "latest"
 "npm:oxlint" = "latest"
 "npm:oxfmt" = "latest"
@@ -21,6 +21,7 @@ pnpm = "latest"
 "npm:@colbymchenry/codegraph" = "latest"
 "npm:@playwright/mcp" = "latest"
 ripgrep = "latest"
+shellcheck = "latest"
 tlrc = "latest"
 
 [settings]

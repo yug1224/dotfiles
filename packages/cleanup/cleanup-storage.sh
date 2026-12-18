@@ -31,6 +31,16 @@ command -v uv >/dev/null && UV_LOCK_TIMEOUT=30 run uv cache prune
 # Agent worktrees are disposable; skip ones touched recently because a running session may own them.
 while IFS= read -r wt; do
   repo="${wt%%/.claude/worktrees/*}"
+  # The directory mtime misses edits in subfolders, so keep any worktree with uncommitted changes, or whose status cannot be read.
+  if ! changes="$(git -C "$wt" status --porcelain 2>/dev/null)" || [[ -n "$changes" ]]; then
+    echo "skip (uncommitted changes or unreadable): $wt"
+    continue
+  fi
+  # worktree remove keeps branches, so only commits on a detached HEAD that no branch or remote holds would be lost.
+  if ! unreachable="$(git -C "$wt" log -1 --format=%h HEAD --not --branches --remotes 2>/dev/null)" || [[ -n "$unreachable" ]]; then
+    echo "skip (commits only on detached HEAD): $wt"
+    continue
+  fi
   run git -C "$repo" worktree remove --force "$wt"
 done < <(find "$HOME/Workspaces" -mindepth 5 -maxdepth 5 -type d -path '*/.claude/worktrees/agent-*' -mtime "+$WORKTREE_DAYS" 2>/dev/null)
 
