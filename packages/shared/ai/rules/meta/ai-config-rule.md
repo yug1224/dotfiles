@@ -27,7 +27,7 @@ Skill・プラグイン・MCP を足すとき、作業ディレクトリに出�
 
 ## 禁止
 
-- `~/.cursor/skills` に Skill を入れる（`~/.claude/skills` と二重表示になる。`gh skill` は `skills:update` が `--dir` で指定した場所だけに入れる）
+- `skills:update` を通さずに `~/.cursor/skills` へ Skill を入れる（`skills:update` だけは、Grok Build が Cloud Agents に同期する唯一の場所なので `~/.claude/skills` と同じものを入れる。手元では 2 つずつ見える。[project-skills.md](../../docs/project-skills.md)）
 - カーネルと上の例外以外の常時ロードを増やす（詳細ルールの `alwaysApply: true`、`CLAUDE.md` への `@import`、`packages/cursor/rules` への kernel 以外の `.mdc`、`~/.claude/rules/` へのファイル追加）
 - 外部の Skill・プラグインを固定せずに入れる（Skill は `skills:update` の `--pin`、marketplace は `settings.json` の `source.ref` に commit SHA を書く。上げるときは差分を読んでから SHA を書き換える）
 - コードを探す MCP を codegraph 以外に足す（同じ役割のツールが並ぶと context を食い、どちらを使うかも迷う）
