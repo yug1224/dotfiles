@@ -4,6 +4,7 @@ Antigravity からブラウザを操作するための MCP。Claude Code は組�
 
 - 公式: [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)
 - CLI: mise で `npm:@playwright/mcp`（[packages/mise/config.toml](../../../mise/config.toml)）
+- ブラウザ: `make mise` の bootstrap が `mise run playwright:install`（[mise.toml](../../../../mise.toml)）を呼び、MCP が依存する playwright と同じリビジョンの Chromium・WebKit・Firefox を `~/Library/Caches/ms-playwright/` に入れる。MCP を上げたあとは `make mise` か `mise run playwright:install` を流し直す
 
 ## Antigravity に登録する
 

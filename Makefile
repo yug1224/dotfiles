@@ -51,6 +51,15 @@ check-typecheck:
 kernel:
 	./scripts/check-kernel-sync.sh --write
 
+.PHONY: check-secret
+check-secret:
+	git ls-files -z | xargs -0 pnpm exec secretlint --secretlintignore .gitignore
+
+.PHONY: check-shell
+check-shell:
+	shellcheck -S warning $$(git ls-files '*.sh')
+	./scripts/check-mise-shell.sh
+
 .PHONY: check-sync
 check-sync:
 	./scripts/check-context-bloat.sh --fail
@@ -60,6 +69,11 @@ check-sync:
 .PHONY: test-scripts
 test-scripts:
 	./packages/shared/ai/hooks/guard-shell.test.sh
+	./packages/cleanup/cleanup-storage.test.sh
+
+.PHONY: test-packages
+test-packages:
+	pnpm -r --if-present test
 
 .PHONY: check-bootstrap
 check-bootstrap:
@@ -69,4 +83,4 @@ check-bootstrap:
 	fi
 
 .PHONY: check
-check: check-fmt check-lint check-typecheck check-sync test-scripts check-bootstrap
+check: check-fmt check-lint check-typecheck check-secret check-shell check-sync test-scripts test-packages check-bootstrap
