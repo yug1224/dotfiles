@@ -6,7 +6,7 @@ Claude Code のホスト固有設定。`make mise` で `~/.claude/` 配下に sy
 packages/claude/
 ├── CLAUDE.md            # 常時カーネル
 ├── settings.json        # 権限とフック
-├── settings.local.json  # 端末ごとの上書き（Git 外。mise 管理外）
+├── settings.local.json  # 端末ごとの上書き（Git 外。mise.local.toml で張る）
 └── hooks/               # 薄いアダプタ。本体は shared/ai/hooks/guard-shell.sh
 ```
 
@@ -30,10 +30,6 @@ skills の入れ方と自動発火の切り替えは [shared README](../shared/a
 
 ## 端末ごとの設定
 
-env・model・plugins など端末ごとの設定は `settings.local.json` に書く。mise は張らないので、端末ごとに手動で symlink する。
-
-```bash
-ln -s ~/.dotfiles/packages/claude/settings.local.json ~/.claude/settings.local.json
-```
+env・model・plugins など端末ごとの設定は `settings.local.json` に書く。`mise.toml` では張らず、Git 外の `mise.local.toml` の `[dotfiles]` に書いて `make mise` で張る（[setup-local-files.md](../shared/ai/docs/setup-local-files.md)「張り方」）。
 
 セットアップ・運用フローの索引は [shared/ai/docs/README.md](../shared/ai/docs/README.md)。
