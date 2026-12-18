@@ -39,15 +39,15 @@ make check          # oxfmt check + lint + typecheck + secretlint + shellcheck�
 **所有権ルール**
 
 - 設定の正本はルート [`mise.toml`](mise.toml) の `[dotfiles]`。展開は `make mise`（bootstrap の dotfiles フェーズ）。
-- `*.local.*` / 秘密ファイルは `[dotfiles]` に取り込まない（`.zshrc.local` / `settings.local.json` / SSH 鍵含む）。
+- `*.local.*` / 秘密ファイルは `mise.toml` の `[dotfiles]` に書かない（`.zshrc.local` / `settings.local.json` / SSH 鍵含む）。元ファイルが無い端末で apply 全体が止まるため。`*.local.*` は、Git 外の `mise.local.toml` の `[dotfiles]` に書いて張る（[setup-local-files.md](packages/shared/ai/docs/setup-local-files.md)）。SSH 鍵は張らない。
 - 通常ファイル（symlink でない）で conflict になる場合は、バックアップのうえ `mise -C . dotfiles apply --force --yes`。
 
 ### mise `config.local.toml`（非管理）
 
 - `[tools]` の正本は [`packages/mise/config.toml`](packages/mise/config.toml) → `~/.config/mise/config.toml`（symlink）。
-- マシン固有の **`[tools]`** は [`packages/mise/config.local.toml`](packages/mise/config.local.toml)（`.gitignore` 済み。**コミットしない**）。`config.toml` の symlink 解決先の隣として読み込まれる。
-- **`trusted_config_paths` 等の trust 系 settings はグローバル専用**（`~/.config/mise/config.local.toml` のみ）。`packages/mise/config.local.toml` に書くと `non-global config ... is ignored` 警告になる。
-- 例（パスは自分の作業ルートに置換。**`~/.config/mise/config.local.toml` に書く**）:
+- マシン固有の **`[tools]`** と settings は [`packages/mise/config.local.toml`](packages/mise/config.local.toml)（`.gitignore` 済み。**コミットしない**）に書き、`mise.local.toml` の `[dotfiles]` で `~/.config/mise/config.local.toml` に張る。mise はこれを `~/.config/mise/config.local.toml` として読むので、グローバル専用の `trusted_config_paths` もここに書ける。
+- 張らずに `packages/mise/config.local.toml` を置いただけでは読まれない（`mise config ls` に出ない）。
+- 例（パスは自分の作業ルートに置換）:
 
 ```toml
 [settings]

@@ -344,7 +344,7 @@ node "$cli" install chromium webkit firefox
 "~/.dotfiles" = { source = ".", mode = "symlink" }
 "~/.tigrc" = { source = "packages/tig/.tigrc", mode = "symlink" }
 "~/Library/Preferences/pnpm/rc" = { source = "packages/pnpm/rc", mode = "symlink" }
-# packages/git — 必要ファイルのみ（.gitignore / config.local は非管理）
+# packages/git — 必要ファイルのみ（.gitignore は非管理。config.local は Git 外の mise.local.toml で張る）
 "~/.config/git/config" = { source = "packages/git/config", mode = "symlink" }
 "~/.config/git/ignore" = { source = "packages/git/ignore", mode = "symlink" }
 "~/.zshrc" = { source = "packages/zsh/.zshrc", mode = "symlink" }
@@ -365,7 +365,7 @@ node "$cli" install chromium webkit firefox
 "~/.cursor/permissions.json" = { source = "packages/cursor/permissions.json", mode = "symlink" }
 "~/.cursor/rules" = { source = "packages/cursor/rules", mode = "symlink" }
 
-# packages/claude — 同上（settings.local.json は非管理。GEMINI.md も CLAUDE.md を共有）
+# packages/claude — 同上（settings.local.json は Git 外の mise.local.toml で張る。GEMINI.md も CLAUDE.md を共有）
 "~/.claude/settings.json" = { source = "packages/claude/settings.json", mode = "symlink" }
 "~/.claude/CLAUDE.md" = { source = "packages/claude/CLAUDE.md", mode = "symlink" }
 "~/.claude/hooks" = { source = "packages/claude/hooks", mode = "symlink" }
@@ -382,7 +382,7 @@ node "$cli" install chromium webkit firefox
 # packages/cleanup — キャッシュと古い agent worktree の定期削除（登録は [tasks.bootstrap]）
 "~/Library/LaunchAgents/com.yug1224.cleanup-storage.plist" = { source = "packages/cleanup/com.yug1224.cleanup-storage.plist", mode = "symlink" }
 
-# packages/mise — [tools] 正本（config.local.toml / .gitignore は非管理）
+# packages/mise — [tools] 正本（.gitignore は非管理。config.local.toml は Git 外の mise.local.toml で張る）
 "~/.config/mise/config.toml" = { source = "packages/mise/config.toml", mode = "symlink" }
 
 # packages/cmux — 変更するキーだけ持つ（それ以外は cmux の設定画面の値を使う）
