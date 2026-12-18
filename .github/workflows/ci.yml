@@ -37,6 +37,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint:check
       - run: pnpm run type:check
+      # lgtm-generator のテストが mp4 から GIF を作るのに使う
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: make check-secret test-packages
 
   sync:
